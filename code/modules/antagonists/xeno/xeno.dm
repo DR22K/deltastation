@@ -15,13 +15,27 @@
 	parts += printplayerlist(members)
 	return "<div class='panel redborder'>[parts.Join("<br>")]</div>"
 
-/datum/antagonist/xeno
+/*/datum/antagonist/xeno
 	name = "\improper Xenomorph"
 	pref_flag = ROLE_ALIEN
 	show_in_antagpanel = FALSE
 	antagpanel_category = ANTAG_GROUP_XENOS
+	ui_name = "AntagInfoXeno"
 	show_to_ghosts = TRUE
+	var/datum/team/xeno/xeno_team*/
+/datum/antagonist/xeno
+	name = "\improper Xenomorph"
+	antagpanel_category = "Xenomorph"
+	pref_flag = ROLE_ALIEN
+	var/special_role = ROLE_ALIEN
+	antag_hud_name = "xeno"
+	//hijack_speed = 0.5
+	ui_name = "AntagInfoXeno"
+	show_to_ghosts = TRUE
+	//antag_moodlet = /datum/mood_event/focused
+	stinger_sound = 'sound/music/antag/traitor/ling_alert.ogg'
 	var/datum/team/xeno/xeno_team
+
 
 /datum/antagonist/xeno/on_gain()
 	forge_objectives()
