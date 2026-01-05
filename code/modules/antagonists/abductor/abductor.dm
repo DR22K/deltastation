@@ -6,6 +6,7 @@
 	antag_hud_name = "abductor"
 	show_in_antagpanel = FALSE //should only show subtypes
 	show_to_ghosts = TRUE
+	ui_name = "AntagInfoAbductor"
 	suicide_cry = "FOR THE MOTHERSHIP!!" // They can't even talk but y'know
 	stinger_sound = 'sound/music/antag/ayylien.ogg'
 	var/datum/team/abductor_team/team
@@ -44,6 +45,8 @@
 	landmark_type = /obj/effect/landmark/abductor/agent
 	greet_text = "Use your stealth technology and equipment to incapacitate humans for your scientist to retrieve."
 	show_in_antagpanel = TRUE
+	ui_name = "AntagInfoAbductor"
+
 
 /datum/antagonist/abductor/scientist
 	name = "\improper Abductor Scientist"
@@ -53,11 +56,13 @@
 	greet_text = "Use your experimental console and surgical equipment to monitor your agent and experiment upon abducted humans."
 	show_in_antagpanel = TRUE
 	role_job = /datum/job/abductor_scientist
+	ui_name = "AntagInfoAbductor"
 
 /datum/antagonist/abductor/scientist/onemanteam
 	name = "\improper Abductor Solo"
 	outfit = /datum/outfit/abductor/scientist/onemanteam
 	role_job = /datum/job/abductor_solo
+	ui_name = "AntagInfoAbductor"
 
 /datum/antagonist/abductor/create_team(datum/team/abductor_team/new_team)
 	if(!new_team)
@@ -211,6 +216,29 @@
 	// Some aliens can be green as a treat
 	if(prob(check_holidays(APRIL_FOOLS) ? 50 : 2) && isnull(team_skincolor))
 		team_skincolor = COLOR_EMERALD
+
+
+
+/datum/antagonist/abductor/scientist/ui_data(mob/user)
+	var/list/data = list()
+
+	data["objectives"] = get_objectives()
+	data["team"] = team
+	data["team_members"] = team.members
+	data["team_name"] = team.name
+	data["sub_role"] = sub_role
+
+	return data;
+
+/datum/antagonist/abductor/agent/ui_data(mob/user)
+	var/list/data = list()
+
+	data["objectives"] = get_objectives()
+	data["team_members"] = team.members - owner
+	data["team_name"] = team.name
+	data["sub_role"] = sub_role
+
+	return data;
 
 /datum/team/abductor_team/roundend_report()
 	var/list/result = list()
